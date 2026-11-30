@@ -19,6 +19,11 @@ multiplataforma, com servidor de ranking. Cada fase validada recebe uma tag `fas
 apontando para o servidor) e a API. Publicado no Dokploy pelo GitHub Actions a cada merge na `main`
 ([como funciona](servidor/PUBLICACAO.md#10-publicação-no-dokploy-com-github-actions)).
 
+**Novo na versão 7.1.0 — Operação Resgate 3D:** opção **0** no menu, com a nave original,
+três astronautas para resgatar e cenário 3D. O joystick controla uma inclinação limitada a 35°;
+soltá-lo endireita a nave, e o botão **MOTOR** controla a subida. Gravidade e inércia continuam ativas.
+Os modos existentes permanecem disponíveis. [Controles, edição e validação](docs/OPERACAO_RESGATE_3D.md).
+
 Decisões de arquitetura: [docs/decisoes-arquiteturais.md](docs/decisoes-arquiteturais.md).
 Kanban: [GitHub Project](https://github.com/users/thebylito/projects/2).
 

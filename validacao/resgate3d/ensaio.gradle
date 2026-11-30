@@ -1,0 +1,25 @@
+allprojects { projeto ->
+    if (projeto.path == ':lwjgl3') {
+        projeto.plugins.withId('java') {
+            projeto.sourceSets.create('ensaio') {
+                java.srcDir(projeto.rootProject.file('validacao/resgate3d'))
+                compileClasspath += projeto.sourceSets.main.output + projeto.configurations.runtimeClasspath
+                runtimeClasspath += output + compileClasspath
+            }
+            projeto.tasks.register('ensaioResgate3D', JavaExec) {
+                classpath = projeto.sourceSets.ensaio.runtimeClasspath
+                mainClass = 'ensaio.PilotoResgate3D'
+                workingDir = projeto.rootProject.projectDir
+                def base = projeto.hasProperty('ensaioAssistido') ? 'docs/evidencias/resgate3d-assistido' : projeto.hasProperty('ensaioInclinacao') ? 'docs/evidencias/resgate3d-inclinacao' : projeto.hasProperty('ensaioCamera') ? 'docs/evidencias/resgate3d-camera' : projeto.hasProperty('ensaioShowcase') ? 'docs/evidencias/resgate3d-v2' : 'docs/evidencias/resgate3d'
+                args projeto.rootProject.file(base + (projeto.hasProperty('ensaioColisao') ? '/colisao' : projeto.hasProperty('ensaioToque') ? '/toque-tempestade' : '')).absolutePath
+                if (projeto.hasProperty('ensaioContexto')) systemProperty 'ensaio.contexto', 'true'
+                if (projeto.hasProperty('ensaioInclinacao')) systemProperty 'ensaio.inclinacao', 'true'
+                if (projeto.hasProperty('ensaioCamera')) systemProperty 'ensaio.camera', 'true'
+                if (projeto.hasProperty('ensaioToque')) args 'toque'
+                if (projeto.hasProperty('ensaioColisao')) systemProperty 'ensaio.colisao', 'true'
+                if (projeto.hasProperty('ensaioRapido')) systemProperty 'ensaio.rapido', 'true'
+                if (System.getProperty('os.name').toLowerCase().contains('mac')) jvmArgs '-XstartOnFirstThread'
+            }
+        }
+    }
+}
