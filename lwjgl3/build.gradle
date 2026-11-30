@@ -85,7 +85,7 @@ tasks.register('pacoteNativo', Exec) {
         args = ['--type', 'app-image',
                 '--dest', destino.absolutePath,
                 '--name', 'Missao Marte',
-                '--app-version', '7.0.0',
+                '--app-version', rootProject.gameVersion,
                 '--vendor', 'Projeto Integrador Unifor',
                 '--description', 'Missao Marte: resgate os passageiros e volte a base.',
                 '--input', biblioteca.absolutePath,

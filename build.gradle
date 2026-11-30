@@ -4,6 +4,17 @@
 ext {
     // versão da libGDX num único lugar (usada por core, lwjgl3 e android)
     gdxVersion = '1.14.2'
+    gameVersion = '7.1.0'
+}
+
+// O carregador GLB precisa estar disponível também aos launchers desktop e Android.
+allprojects {
+    repositories {
+        maven {
+            url = uri('https://jitpack.io')
+            content { includeGroup 'com.github.mgsx-dev.gdx-gltf' }
+        }
+    }
 }
 
 // Fase 6: o módulo android usa o plugin do Android, que não convive com o plugin "java"; as regras comuns abaixo

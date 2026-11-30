@@ -23,6 +23,7 @@ public class TelaMenu extends TelaBase {
         "6. Trocar de Piloto",
         "7. Hangar",
     };
+    private static final Retangulo RESGATE_3D = new Retangulo(40, 550, 720, 38);
     private static final Retangulo HISTORIA = new Retangulo(40, 116, 185, 54);
     private static final Retangulo ENCONTRO = new Retangulo(40, 178, 185, 54);
     private static final float Y_DAS_OPCOES = 385;
@@ -54,6 +55,7 @@ public class TelaMenu extends TelaBase {
                     return true;
                 }
                 switch (controlador.teclaPressionada(tecla)) {
+                    case RESGATE_3D: jogo.iniciarResgate3D(); break;
                     case NOVA_PARTIDA: jogo.irParaNovaPartida(); break;
                     case RANKING: jogo.irParaRanking(); break;
                     case SAIR: jogo.sair(); break;
@@ -76,6 +78,7 @@ public class TelaMenu extends TelaBase {
             alvos.add(tecla(BOTAO_NAO, Keys.N, 'n'));
             return alvos;
         }
+        alvos.add(tecla(RESGATE_3D, Keys.NUM_0, '0'));
         alvos.add(tecla(ENCONTRO, Keys.NUM_8, '8'));
         alvos.add(tecla(HISTORIA, Keys.NUM_9, '9'));
         alvos.add(tecla(FAIXA_HORDA, Keys.H, 'h'));
@@ -122,6 +125,7 @@ public class TelaMenu extends TelaBase {
         escreverComQuebra(controlador.getMensagem(), mensagem.x(), mensagem.topo(), mensagem.largura(), corDaMensagem, 1f);
         lote().end();
         if (!controlador.isConfirmandoApagar()) {
+            desenharBotoes(List.of(RESGATE_3D), List.of("0. Operação Resgate 3D  •  NOVO"), 1.1f, new Color(.06f,.27f,.31f,.95f));
             desenharBotoes(List.of(ENCONTRO,HISTORIA), List.of("8. Encontro protótipo","9. Modo História"), .85f);
             boolean conectado = jogo.getSessao().isPresent();
             if (conectado) desenharBotoes(List.of(FAIXA_HORDA), List.of(""), 1, FUNDO_HORDA);

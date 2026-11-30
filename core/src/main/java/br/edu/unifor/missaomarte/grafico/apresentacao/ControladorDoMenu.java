@@ -14,7 +14,7 @@ import java.util.function.LongSupplier;
 /** Ações do menu e estado da solicitação de entrada na Horda. */
 public final class ControladorDoMenu {
 
-    public enum Acao { NENHUMA, NOVA_PARTIDA, RANKING, SAIR, HISTORICO, TROCAR_PILOTO, HANGAR, HORDA }
+    public enum Acao { NENHUMA, NOVA_PARTIDA, RANKING, SAIR, HISTORICO, TROCAR_PILOTO, HANGAR, HORDA, RESGATE_3D }
 
     public static final String PERGUNTA_APAGAR = "Você realmente deseja limpar o histórico de ranking? (S/N)";
     public static final String CONVITE_PARA_ENTRAR = "Entre com uma conta para jogar a Horda";
@@ -61,6 +61,10 @@ public final class ControladorDoMenu {
             return Acao.NENHUMA;
         }
         switch (tecla) {
+            case Keys.NUM_0:
+            case Keys.NUMPAD_0:
+                mensagem = "";
+                return Acao.RESGATE_3D;
             case Keys.H:
                 HordaAtual disponivel = faixa.disponivel();
                 if (!conectado.getAsBoolean()) {

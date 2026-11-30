@@ -1,0 +1,208 @@
+{
+  "units": "meters",
+  "up": "Y",
+  "ship_forward": "+Z",
+  "ship_feet_offset": 1.1,
+  "ship_ramp_node": "rampa_pivo",
+  "animations": [
+    "abrir_porta",
+    "fechar_porta"
+  ],
+  "rocks": [
+    [
+      -38,
+      15,
+      7,
+      12
+    ],
+    [
+      -8,
+      18,
+      5,
+      11
+    ],
+    [
+      13,
+      22,
+      6,
+      13
+    ],
+    [
+      36,
+      44,
+      8,
+      17
+    ],
+    [
+      -25,
+      48,
+      7,
+      13
+    ],
+    [
+      -5,
+      59,
+      6,
+      15
+    ],
+    [
+      2,
+      81,
+      7,
+      18
+    ],
+    [
+      -36,
+      86,
+      8,
+      15
+    ],
+    [
+      30,
+      94,
+      10,
+      20
+    ],
+    [
+      -45,
+      116,
+      10,
+      18
+    ]
+  ],
+  "verified_reimport": {
+    "nave.glb": {
+      "triangles": 19433,
+      "mesh_objects": 73,
+      "bounds_min": [
+        -2.71,
+        -2.278,
+        -2.125
+      ],
+      "bounds_max": [
+        2.71,
+        1.92,
+        2.7
+      ]
+    },
+    "cenario.glb": {
+      "triangles": 19294,
+      "mesh_objects": 7,
+      "bounds_min": [
+        -112.5,
+        -168.673,
+        -0.288
+      ],
+      "bounds_max": [
+        106.561,
+        69.492,
+        24.985
+      ]
+    },
+    "base.glb": {
+      "triangles": 10485,
+      "mesh_objects": 7,
+      "bounds_min": [
+        -17.35,
+        -8.25,
+        -10.0
+      ],
+      "bounds_max": [
+        8.0,
+        8.0,
+        7.48
+      ]
+    },
+    "plataforma.glb": {
+      "triangles": 5164,
+      "mesh_objects": 6,
+      "bounds_min": [
+        -6.0,
+        -6.0,
+        -10.0
+      ],
+      "bounds_max": [
+        6.0,
+        6.0,
+        0.27
+      ]
+    },
+    "posto_aurora.glb": {
+      "triangles": 3442,
+      "mesh_objects": 7,
+      "bounds_min": [
+        -12.5,
+        -9.5,
+        -0.035
+      ],
+      "bounds_max": [
+        -6.8,
+        -4.5,
+        8.12
+      ]
+    },
+    "posto_canion.glb": {
+      "triangles": 3292,
+      "mesh_objects": 7,
+      "bounds_min": [
+        5.433,
+        -9.5,
+        -0.035
+      ],
+      "bounds_max": [
+        14.185,
+        -4.5,
+        3.683
+      ]
+    },
+    "posto_avancado.glb": {
+      "triangles": 2551,
+      "mesh_objects": 7,
+      "bounds_min": [
+        -12.5,
+        -9.5,
+        -0.035
+      ],
+      "bounds_max": [
+        -6.925,
+        -4.5,
+        5.18
+      ]
+    }
+  },
+  "stations": {
+    "posto_aurora": [
+      -18,
+      2.5,
+      30
+    ],
+    "posto_canion": [
+      20,
+      5,
+      62
+    ],
+    "posto_avancado": [
+      -14,
+      8,
+      96
+    ]
+  },
+  "underpass": {
+    "x": [
+      -11,
+      11
+    ],
+    "z": [
+      39,
+      47
+    ],
+    "ceiling": 12.5,
+    "top": 16,
+    "clear_x": [
+      -8,
+      8
+    ]
+  },
+  "station_clear_landing_radius": 6,
+  "source": "arte/blender/operacao_resgate_3d.py"
+}
