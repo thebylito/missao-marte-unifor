@@ -49,6 +49,8 @@ A passagem sob o arco oferece abrigo parcial do vento. O teto e os pilares têm 
 
 A cena inclui céu em gradiente, luz quente, câmera elevada com referência fixa, acompanhamento de posição e colisão, inclinação visual da nave, poeira, vento e áudio do motor com volume e altura variáveis. No Android, a sombra usa resolução 1024; no desktop, 2048.
 
+Durante o voo, uma mira circular ciano marca no chão a posição diretamente abaixo da nave, acompanhando a altura das plataformas. Use-a para alinhar a descida; ela indica a posição atual, sem prever a deriva futura. A mira desaparece ao pousar ou encerrar a missão.
+
 O pacote Android é gerado por `./gradlew :android:assembleDebug`.
 
 ## Limites desta versão

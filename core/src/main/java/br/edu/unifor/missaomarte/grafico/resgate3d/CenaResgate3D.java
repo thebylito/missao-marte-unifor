@@ -179,6 +179,7 @@ public final class CenaResgate3D implements Disposable {
         neblina.set(MathUtils.lerp(95, 20, intensidadePoeira), MathUtils.lerp(235, 95, intensidadePoeira), 1);
         float potencia = explodiu ? 0 : animacaoDaNave.motor();
         efeitos.atualizar(delta, x, y, z, solo, potencia, intensidadePoeira);
+        efeitos.indicarPouso(x, z, solo, !voo.pousada() && quadro.estado() == Estado.EM_ANDAMENTO);
         cenas.update(delta);
         animarExaustao(exaustaoInterna, escalaInterna, potencia, .7f);
         animarExaustao(exaustaoExterna, escalaExterna, potencia, 0);

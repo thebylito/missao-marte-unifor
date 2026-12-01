@@ -21,9 +21,11 @@ import com.badlogic.gdx.utils.Disposable;
 /** Atmosfera e partículas locais. Recursos pequenos, reutilizados e independentes dos GLBs. */
 final class EfeitosResgate3D implements Disposable {
     private final PerspectiveCamera camera;
-    private final Texture ceu, fumaca;
+    private final Texture ceu, fumaca, mira;
     // Retidos para recarregar as texturas se o Android recriar o contexto GL.
-    private final Pixmap pixelsCeu, pixelsFumaca;
+    private final Pixmap pixelsCeu, pixelsFumaca, pixelsMira;
+    private final Decal indicadorPouso;
+    private boolean mostrarIndicador;
     private final SpriteBatch fundo = new SpriteBatch();
     private final Matrix4 ortho = new Matrix4();
     private final CameraGroupStrategy grupos;
@@ -55,11 +57,37 @@ final class EfeitosResgate3D implements Disposable {
         pixelsFumaca = radial;
         fumaca = new Texture(new PixmapTextureData(pixelsFumaca, null, false, false, true));
         fumaca.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        // Contorno escuro para manter a leitura tanto na areia quanto nos deques claros.
+        pixelsMira = new Pixmap(256, 256, Pixmap.Format.RGBA8888);
+        pixelsMira.setBlending(Pixmap.Blending.None);
+        for (int py = 0; py < 256; py++) for (int px = 0; px < 256; px++) {
+            float dx = Math.abs(px - 127.5f), dy = Math.abs(py - 127.5f);
+            float anel = Math.abs((float)Math.hypot(dx, dy) - 107) - 2.5f;
+            float cruz = Math.min(Math.max(dx - 26, dy - 1.5f), Math.max(dx - 1.5f, dy - 26));
+            float marcas = Math.min(Math.max(Math.abs(dx - 115) - 8, dy - 2),
+                    Math.max(dx - 2, Math.abs(dy - 115) - 8));
+            float distancia = Math.min(anel, Math.min(cruz, marcas));
+            float tinta = MathUtils.clamp(.5f - distancia, 0, 1);
+            float alpha = Math.max(tinta, .85f * MathUtils.clamp(3 - distancia, 0, 1));
+            pixelsMira.setColor(MathUtils.lerp(.015f, .25f, tinta), MathUtils.lerp(.07f, 1, tinta),
+                    MathUtils.lerp(.09f, .95f, tinta), alpha);
+            pixelsMira.drawPixel(px, py);
+        }
+        mira = new Texture(new PixmapTextureData(pixelsMira, null, false, false, true));
+        mira.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        indicadorPouso = Decal.newDecal(8, 8, new TextureRegion(mira), true);
+        // Plano XZ, independente da inclinação da nave e da orientação da câmera.
+        indicadorPouso.rotateX(-90);
         TextureRegion regiao = new TextureRegion(fumaca);
         for (int i = 0; i < pool.length; i++) pool[i] = new Particula(regiao);
         for (int i = 0; i < explosao.length; i++) explosao[i] = new Particula(regiao);
         grupos = new CameraGroupStrategy(camera);
         particulas = new DecalBatch(256, grupos);
+    }
+
+    void indicarPouso(float x, float z, float solo, boolean visivel) {
+        indicadorPouso.setPosition(x, solo + .09f, z);
+        mostrarIndicador = visivel;
     }
 
     void atualizar(float delta, float x, float y, float z, float solo, float potencia, float tempestade) {
@@ -155,6 +183,7 @@ final class EfeitosResgate3D implements Disposable {
     void desenharParticulas() {
         // Preserve the scene depth: smoke and wind disappear behind rocks and the hull.
         Gdx.gl.glEnable(GL20.GL_DEPTH_TEST); Gdx.gl.glDepthMask(false);
+        if (mostrarIndicador) particulas.add(indicadorPouso);
         for (Particula p : pool) if (p.vida > 0) {
             float idade = 1 - p.vida / p.total;
             float alpha = MathUtils.sin(idade * MathUtils.PI) * (p.vento ? .20f : .29f);
@@ -198,7 +227,7 @@ final class EfeitosResgate3D implements Disposable {
     }
 
     @Override public void dispose() {
-        particulas.dispose(); grupos.dispose(); fundo.dispose(); ceu.dispose(); fumaca.dispose();
-        pixelsCeu.dispose(); pixelsFumaca.dispose();
+        particulas.dispose(); grupos.dispose(); fundo.dispose(); ceu.dispose(); fumaca.dispose(); mira.dispose();
+        pixelsCeu.dispose(); pixelsFumaca.dispose(); pixelsMira.dispose();
     }
 }

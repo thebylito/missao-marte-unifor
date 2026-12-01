@@ -98,14 +98,14 @@ public final class PilotoResgate3D extends MissaoMarteGame {
             var campoCena=TelaResgate3D.class.getDeclaredField("cena");campoCena.setAccessible(true);
             var cena=campoCena.get(getScreen());var campoEfeitos=cena.getClass().getDeclaredField("efeitos");campoEfeitos.setAccessible(true);
             var efeitos=campoEfeitos.get(cena);
-            for(String nome:new String[]{"ceu","fumaca"}) {
+            for(String nome:new String[]{"ceu","fumaca","mira"}) {
                 var campo=efeitos.getClass().getDeclaredField(nome);campo.setAccessible(true);
                 Texture textura=(Texture)campo.get(efeitos);
                 if(!textura.isManaged())throw new IllegalStateException("Textura não restaurável: "+nome);
                 Gdx.gl.glDeleteTexture(textura.getTextureObjectHandle());
             }
             Texture.invalidateAllTextures(Gdx.app);
-            for(String nome:new String[]{"ceu","fumaca"}) {
+            for(String nome:new String[]{"ceu","fumaca","mira"}) {
                 var campo=efeitos.getClass().getDeclaredField(nome);campo.setAccessible(true);
                 Texture textura=(Texture)campo.get(efeitos);
                 if(!Gdx.gl.glIsTexture(textura.getTextureObjectHandle()))throw new IllegalStateException("Textura não recriada: "+nome);
@@ -164,6 +164,12 @@ public final class PilotoResgate3D extends MissaoMarteGame {
                 foto("16-retorno-base");System.out.println("CAMERA_RETORNO_VALIDADO");Gdx.app.exit();return;
             }
             if(n.y()>21)foto("04-em-voo");
+            if(!n.pousada() && n.y()>5 && n.y()<7)foto("23-mira-decolagem");
+            if(!n.pousada() && n.y()>5 && missao.plataformas().stream().noneMatch(
+                    p->Math.hypot(n.x()-p.x(),n.z()-p.z())<p.raio()+4))foto("25-mira-terreno");
+            if(!n.pousada() && n.vy()<0 && q.destino()!=null
+                    && Math.hypot(n.x()-q.destino().x(),n.z()-q.destino().z())<3
+                    && n.y()<q.destino().y()+5)foto("24-mira-aproximacao");
             if(quadros%600==0)System.out.println("PILOTO etapa="+perna+" fase="+fase+" "+q);
             double rumoVisao=((TelaResgate3D)getScreen()).rumoDaCamera();
             if(n.y()>15 && Math.abs(rumoVisao)>65)foto("15-camera-curva");
